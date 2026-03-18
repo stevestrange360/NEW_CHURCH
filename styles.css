@@ -1,0 +1,309 @@
+:root{
+  --bg0:#0b1220;
+  --bg1:#0f172a;
+  --glass: rgba(255,255,255,0.08);
+  --glass2: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.14);
+}
+
+body{
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* =============================
+   BACKGROUND
+============================= */
+
+.app-bg{
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 450px at 15% 10%, rgba(59,130,246,0.25) 0%, rgba(59,130,246,0) 55%),
+    radial-gradient(800px 500px at 85% 0%, rgba(168,85,247,0.20) 0%, rgba(168,85,247,0) 55%),
+    linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 100%);
+}
+
+/* =============================
+   NAVBAR
+============================= */
+
+.nav-glass{
+  background: rgba(15,23,42,0.72) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* =============================
+   GLASS CARDS
+============================= */
+
+.glass-card{
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.35);
+  color: rgba(255,255,255,0.92);
+}
+
+.feature-card{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  color: rgba(255,255,255,0.92);
+}
+
+/* =============================
+   HERO SECTION
+============================= */
+
+.hero{
+  border-radius: 1.6rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  background:
+    radial-gradient(600px 240px at 20% 20%, rgba(59,130,246,0.25), rgba(59,130,246,0)),
+    radial-gradient(650px 260px at 85% 30%, rgba(168,85,247,0.20), rgba(168,85,247,0)),
+    rgba(255,255,255,0.06);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.35);
+  color: rgba(255,255,255,0.94);
+}
+
+.hero-centered{
+  min-height: 500px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:40px;
+  padding-bottom:40px;
+}
+
+/* =============================
+   BRAND
+============================= */
+
+.brand-dot{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+  box-shadow: 0 18px 40px rgba(59,130,246,0.20);
+}
+
+.brand-logo-wrapper{
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(15,23,42,0.9);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(148,163,184,0.4);
+}
+
+.brand-logo{
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+}
+
+.church-brand-name{
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.church-brand-sub{
+  font-size: 0.7rem;
+}
+
+/* =============================
+   HERO LOGO (UPDATED LARGE)
+============================= */
+
+.hero-logo-wrapper{
+
+  width: 260px;
+  height: 260px;
+
+  border-radius: 32px;
+
+  background:
+    radial-gradient(circle at 30% 0, rgba(248,250,252,0.25), transparent),
+    rgba(15,23,42,0.9);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  border:1px solid rgba(148,163,184,0.6);
+
+  overflow:hidden;
+
+  margin:0 auto 30px auto;
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.45),
+    0 0 40px rgba(59,130,246,0.25);
+
+  transition: transform .45s ease, box-shadow .45s ease;
+
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+/* Hover effect */
+
+.hero-logo-wrapper:hover{
+
+  transform: scale(1.08) rotate(1deg);
+
+  box-shadow:
+    0 40px 90px rgba(0,0,0,0.6),
+    0 0 70px rgba(59,130,246,0.4),
+    0 0 90px rgba(168,85,247,0.35);
+
+}
+
+/* Logo image */
+
+.hero-logo{
+
+  width: 210px;
+  height:auto;
+
+  object-fit:contain;
+
+  transition: transform .5s ease;
+
+}
+
+.hero-logo-wrapper:hover .hero-logo{
+
+  transform: scale(1.05);
+
+}
+
+/* Floating animation */
+
+@keyframes heroFloat{
+
+  0%{ transform: translateY(0px); }
+
+  50%{ transform: translateY(-8px); }
+
+  100%{ transform: translateY(0px); }
+
+}
+
+/* =============================
+   TEXT
+============================= */
+
+.church-hero-title{
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-size:1.3rem;
+}
+
+.hero-title-large{
+  font-size:3.2rem;
+  letter-spacing:0.18em;
+}
+
+.hero-label{
+  letter-spacing:0.18em;
+}
+
+/* =============================
+   FEATURES
+============================= */
+
+.mini-pill{
+  font-size:.75rem;
+  padding:.25rem .6rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.06);
+  color:rgba(255,255,255,0.82);
+}
+
+.feature-icon{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:rgba(59,130,246,0.18);
+  border:1px solid rgba(59,130,246,0.28);
+  color:#93c5fd;
+  font-weight:800;
+}
+
+.section-title{
+  font-weight:700;
+  letter-spacing:-0.02em;
+  color:rgba(255,255,255,0.92);
+}
+
+/* =============================
+   STATS
+============================= */
+
+.stat-card{
+  border-radius:1.25rem;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.10);
+  color:rgba(255,255,255,0.92);
+}
+
+/* =============================
+   FORMS
+============================= */
+
+.form-control, .form-select{
+  background:rgba(255,255,255,0.06) !important;
+  border:1px solid rgba(255,255,255,0.14) !important;
+  color:rgba(255,255,255,0.92) !important;
+}
+
+.form-control:focus, .form-select:focus{
+  box-shadow:0 0 0 .25rem rgba(59,130,246,.25) !important;
+  border-color:rgba(59,130,246,.7) !important;
+}
+
+/* Dropdown readability */
+
+.form-select option{
+  background-color:#020617;
+  color:#e5e7eb;
+}
+
+.form-select option:checked{
+  background-color:#1d4ed8;
+  color:#f9fafb;
+}
+
+/* =============================
+   TABLE
+============================= */
+
+.table-dark{
+  --bs-table-bg:rgba(255,255,255,0.04);
+  --bs-table-border-color:rgba(255,255,255,0.10);
+}
+
+/* =============================
+   TEXT COLORS
+============================= */
+
+code{
+  color:#a5b4fc;
+}
+
+.text-muted{
+  color:rgba(226,232,240,0.82) !important;
+}
+
+.form-text{
+  color:rgba(226,232,240,0.78) !important;
+}
