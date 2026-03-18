@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Add Attendance · Church Attendance{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card glass-card p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div>
+          <h3 class="mb-1">Record Attendance</h3>
+          <p class="text-muted mb-0">Children, elders, and monthly offerings.</p>
+        </div>
+        <a class="btn btn-outline-light" href="{{ url_for('main.add_service') }}">Add another service</a>
+      </div>
+
+      <hr class="border-light border-opacity-10 my-4" />
+
+      {% if not latest %}
+        <div class="alert alert-warning border-0 shadow-sm">
+          Please add a service before recording attendance.
+          <a href="{{ url_for('main.add_service') }}" class="alert-link">Add Service</a>
+        </div>
+      {% else %}
+        {% if last_total %}
+          <div class="alert alert-success border-0 shadow-sm">
+            Total attendance saved for this service: <b>{{ last_total }}</b>
+          </div>
+        {% endif %}
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-lg-8">
+            <div class="p-3 rounded-4 bg-dark bg-opacity-25 border border-light border-opacity-10">
+              <div class="small text-muted">Selected service</div>
+              <div class="fw-semibold">{{ latest.service_name }}</div>
+              <div class="text-muted small">{{ latest.service_date }} · {{ latest.service_time }} · Elders sessions: {{ latest.elder_sessions }}</div>
+            </div>
+          </div>
+        </div>
+
+        <form method="post" action="{{ url_for('main.add_attendance_post') }}">
+          <ul class="nav nav-pills mb-3" id="tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="children-tab" data-bs-toggle="tab" data-bs-target="#children" type="button" role="tab">
+                Children
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="elders-tab" data-bs-toggle="tab" data-bs-target="#elders" type="button" role="tab">
+                Elders
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly" type="button" role="tab">
+                Monthly Offering
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="children" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Children Male</label>
+                  <input name="c_male" type="number" min="0" value="0" class="form-control form-control-lg" />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Children Female</label>
+                  <input name="c_female" type="number" min="0" value="0" class="form-control form-control-lg" />
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="elders" role="tabpanel">
+              {% if latest.elder_sessions == 2 %}
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="section-title">Elders Session 1</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Session1 Male</label>
+                    <input name="e1_male" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Session1 Female</label>
+                    <input name="e1_female" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Offering Session 1</label>
+                    <input name="offering1" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+
+                  <div class="col-12 mt-4">
+                    <div class="section-title">Elders Session 2</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Session2 Male</label>
+                    <input name="e2_male" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Session2 Female</label>
+                    <input name="e2_female" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Offering Session 2</label>
+                    <input name="offering2" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                </div>
+              {% else %}
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="section-title">Elders (Single Session)</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Elders Male</label>
+                    <input name="e_male" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Elders Female</label>
+                    <input name="e_female" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Offering</label>
+                    <input name="offering" type="number" min="0" value="0" class="form-control form-control-lg" />
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="tab-pane fade" id="monthly" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="alert alert-info border-0 shadow-sm">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Record monthly offering separately at the end of the month. This is independent from elder sessions.
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Monthly Offering Amount</label>
+                  <input name="monthly_offering" type="number" min="0" value="0" class="form-control form-control-lg" />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Month (Optional - defaults to service date)</label>
+                  <select name="monthly_offering_month" class="form-select form-control-lg">
+                    <option value="">Same as service date</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-light border-opacity-10 my-4" />
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="text-muted small">
+              <i class="bi bi-info-circle me-1"></i>
+              After saving, the system shows the total attendance (children + elders) for this service.
+              Monthly offering is recorded separately.
+            </div>
+            <button class="btn btn-primary btn-lg">Save Attendance</button>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

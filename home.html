@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Home · {{ CHURCH_NAME }}{% endblock %}
+
+{% block content %}
+<div class="hero hero-centered p-4 p-md-5 mb-4">
+  <div class="d-flex flex-column align-items-center text-center gap-3">
+    <div class="hero-logo-wrapper">
+       <img src="{{ url_for('static', filename='church-logo.png') }}" alt="{{ CHURCH_NAME }} logo" 
+       class="hero-logo">
+    </div>
+    <div>
+      <div class="hero-label text-uppercase small text-muted">Church Attendance System</div>
+      <h1 class="church-hero-title hero-title-large mb-0">{{ CHURCH_NAME }}</h1>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card feature-card h-100">
+      <div class="card-body">
+        <div class="feature-icon">1</div>
+        <h5 class="card-title mt-3">Step 1 · Create the service</h5>
+        <p class="card-text text-muted">
+          Go to <b>Add Service</b>, choose the service type, date and time, then save.
+          Sunday Service will automatically have two elders sessions; other services have one.
+        </p>
+        <a href="{{ url_for('main.add_service') }}" class="btn btn-sm btn-primary">Add Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card feature-card h-100">
+      <div class="card-body">
+        <div class="feature-icon">2</div>
+        <h5 class="card-title mt-3">Step 2 · Record attendance</h5>
+        <p class="card-text text-muted">
+          Open <b>Record Attendance</b>. The latest service is selected for you.
+          Enter children numbers, elders (session 1 and 2 where needed) and offerings, then click <b>Save Attendance</b>.
+        </p>
+        <a href="{{ url_for('main.add_attendance') }}" class="btn btn-sm btn-primary">Record Attendance</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card feature-card h-100">
+      <div class="card-body">
+        <div class="feature-icon">3</div>
+        <h5 class="card-title mt-3">Step 3 · Review and export</h5>
+        <p class="card-text text-muted">
+          Use <b>Dashboard</b> to see trends and distributions, <b>Records by Date</b> to check any specific day,
+          and <b>Export</b> to download a yearly Excel report for church leadership.
+        </p>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-sm btn-primary">View Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

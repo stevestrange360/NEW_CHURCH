@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Records by Date · Church Attendance{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card glass-card p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div>
+          <h3 class="mb-1">Attendance Records by Date</h3>
+          <p class="text-muted mb-0">View grouped attendance and offerings totals for a specific date.</p>
+        </div>
+      </div>
+
+      {% if empty %}
+        <hr class="border-light border-opacity-10 my-4" />
+        <div class="alert alert-warning border-0 shadow-sm">No records available.</div>
+      {% else %}
+        <hr class="border-light border-opacity-10 my-4" />
+        <form method="get" action="{{ url_for('main.records_by_date') }}" class="row g-3 align-items-end">
+          <div class="col-12 col-md-8">
+            <label class="form-label">Select Date</label>
+            <input
+              type="date"
+              class="form-control"
+              name="selected"
+              value="{{ selected }}"
+              min="{{ available_dates|last }}"
+              max="{{ available_dates|first }}"
+              required
+            />
+          </div>
+          <div class="col-12 col-md-4">
+            <button class="btn btn-primary w-100">View</button>
+          </div>
+        </form>
+
+        <div class="row g-3 mt-2">
+          <div class="col-12 col-md-6">
+            <div class="stat-card p-3">
+              <div class="text-muted small">Total Attendance</div>
+              <div class="h3 mb-0">{{ attendance_total }}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="stat-card p-3">
+              <div class="text-muted small">Total Offering</div>
+              <div class="h3 mb-0">{{ offering_total }}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="stat-card p-3">
+              <div class="text-muted small">Total Monthly Offering</div>
+              <div class="h3 mb-0">{{ monthly_offering_total }}</div>
+            </div> 
+          </div>  
+        </div>
+
+        <div class="table-responsive mt-3">
+          <table class="table table-dark table-hover align-middle mb-0 rounded-4 overflow-hidden">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Group</th>
+                <th>Sex</th>
+                <th class="text-end">Attendance</th>
+                <th class="text-end">Offering</th>
+                <th class="text-end">Monthly Offering</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}
+                <tr>
+                  <td>{{ r.Service }}</td>
+                  <td>{{ r.Group }}</td>
+                  <td>{{ r.Sex }}</td>
+                  <td class="text-end">{{ r.Attendance }}</td>
+                  <td class="text-end">{{ r.Offering }}</td>
+                  <td class="text-end">{{ r.MonthlyOffering }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Export · Church Attendance{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <div class="card glass-card p-4">
+      <h3 class="mb-1">Export Report</h3>
+      <p class="text-muted mb-4">Download a yearly Excel report (Attendance + Summary sheets).</p>
+
+      {% if years|length == 0 %}
+        <div class="alert alert-warning border-0 shadow-sm">No data available.</div>
+      {% else %}
+        <form method="post" action="{{ url_for('main.export_post') }}" class="row g-3 align-items-end">
+          <div class="col-12 col-md-8">
+            <label class="form-label">Select Year</label>
+            <select name="year" class="form-select form-select-lg" required>
+              {% for y in years %}
+                <option value="{{ y }}">{{ y }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <button class="btn btn-primary btn-lg w-100">Download Excel</button>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-12 col-lg-5">
+    <div class="card feature-card p-4">
+      <h5 class="mb-2">Included sheets</h5>
+      <ul class="text-muted mb-0">
+        <li><b>Attendance</b>: clean table with formatted offerings and monthly offerings</li>
+        <li><b>Summary</b>: totals per service + date</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

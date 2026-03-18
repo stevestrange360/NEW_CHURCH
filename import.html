@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Import · Church Attendance{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <div class="card glass-card p-4">
+      <h3 class="mb-1">Import Historical Data</h3>
+      <p class="text-muted mb-4">Upload an Excel file and we’ll insert services + attendance safely.</p>
+
+      <form method="post" action="{{ url_for('main.import_post') }}" enctype="multipart/form-data" class="vstack gap-3">
+        <div>
+          <label class="form-label">Excel file (.xlsx)</label>
+          <input class="form-control form-control-lg" type="file" name="file" accept=".xlsx" required />
+        </div>
+        <button class="btn btn-primary btn-lg">Import</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-12 col-lg-5">
+    <div class="card feature-card p-4">
+      <h5 class="mb-2">Expected columns</h5>
+      <div class="text-muted small mb-2">Same as your Streamlit importer.</div>
+      <ul class="text-muted mb-0">
+        <li><code>service_name</code></li>
+        <li><code>service_date</code></li>
+        <li><code>service_time</code> (optional)</li>
+        <li><code>group_type</code></li>
+        <li><code>sex</code></li>
+        <li><code>count</code></li>
+        <li><code>offerings</code> (optional)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

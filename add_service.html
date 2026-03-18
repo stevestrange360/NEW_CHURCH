@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Add Service · Church Attendance{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-lg-7">
+    <div class="card glass-card p-4">
+      <h3 class="mb-1">Service Setup</h3>
+      <p class="text-muted mb-4">Register a new service before recording attendance.</p>
+
+      <form method="post" action="{{ url_for('main.add_service_post') }}" class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Service Type</label>
+          <select name="service_type" class="form-select form-select-lg" required>
+            <option>Sunday Service</option>
+            <option>Fellowship</option>
+            <option>Prayers</option>
+            <option>Evening Glory</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Service Date</label>
+          <input
+            name="service_date"
+            type="date"
+            class="form-control form-control-lg"
+            max="{{ today }}"
+            required
+          />
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Service Time</label>
+          <select name="service_time" class="form-select form-select-lg" required>
+            <option>Morning</option>
+            <option>Evening</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Optional Label</label>
+          <input name="custom" class="form-control form-control-lg" placeholder="e.g. Youth Sunday, Revival Week" />
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary btn-lg">Save Service</button>
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('main.add_attendance') }}">Next: Add Attendance</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-5">
+    <div class="card feature-card p-4">
+      <h5 class="mb-2">How it works</h5>
+      <ul class="text-muted mb-0">
+        <li>Duplicate protection is automatic (same service name + date).</li>
+        <li>Sunday Service uses 2 elders sessions; others use 1 session.</li>
+        <li>Attendance entry always uses the latest saved service.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
