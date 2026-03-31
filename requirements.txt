@@ -1,0 +1,8 @@
+Flask
+SQLAlchemy
+psycopg2-binary
+pandas
+plotly
+XlsxWriter
+openpyxl
+python-dotenv
